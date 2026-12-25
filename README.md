@@ -1,22 +1,42 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Liquid AI
 
-# Run and deploy your AI Studio app
+An Android voice assistant built with Kotlin and Jetpack Compose. Ask by voice or text and get answers powered by Groq.
 
-This contains everything you need to run your app locally.
+## Features
+- Voice and text chat
+- Spoken replies, with adjustable speed and pitch
+- English, Hindi and Gujarati support
+- Searchable voice list
+- Chat history with search, rename and delete
 
-View your app in AI Studio: https://ai.studio/apps/5b540277-b8b1-4f0b-b43f-d80999f2a5cf
+## Requirements
+- Android 7.0 or later
+- A Groq API key from https://console.groq.com
+- Internet connection
+- A speech recognition and text-to-speech service on the phone
+- Hindi or Gujarati voice data, if you use those languages
 
-## Run Locally
+## Install
+1. Open the **Actions** tab of this repository.
+2. Open the latest successful **Build APK** run.
+3. Download **liquid-ai-apk** under Artifacts and unzip it.
+4. Install the APK on your phone.
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+Each build is signed with a new temporary key, so uninstall the previous test build first. This erases its chat history and settings.
 
+## Setup
+1. Open the app and go to **Settings**.
+2. Paste your key into **Groq API Key**.
+3. Pick a voice with **Change Voice**.
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+## Build locally
+Open the project in Android Studio, let Gradle sync, and run the `app` module. If signing fails, create `debug.keystore` in the project root:
+
+```bash
+keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname "CN=Android Debug"
+```
+
+## Privacy
+Questions and recent chat messages are sent to Groq. Your phone's speech services may process audio online. The API key and chat history are stored on the device, and may be included in Android backups.
+
+Never commit API keys or keystores.
